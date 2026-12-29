@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Disco Stars: SI Awards 2026 | Bình chọn</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&family=Exo+2:ital,wght@1,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--silver:#eceaf6;--soft:#c3bbe4;--violet:#a44bff;--line:#b9a6ff55}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:radial-gradient(circle at 50% 0,#5a22d6,#2a0a66 30%,#14042f 75%) fixed #14042f;color:#fff;font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;padding-bottom:40px}
+main,header{max-width:900px;margin:auto;padding:0 18px}
+header{text-align:center;padding-top:36px}
+h1,h2{font-family:"Exo 2",sans-serif;font-style:italic;line-height:1.2;background:linear-gradient(#fff 30%,#a9a2c9 55%,#fff 80%);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1{font-size:clamp(44px,12vw,84px)}h2{font-size:clamp(25px,6vw,34px)}
+a{color:#fff}
+.pick{position:sticky;top:0;z-index:5;background:#14042ff5;border-bottom:1px solid var(--line);padding:10px;display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;align-items:center}
+select{font:inherit;padding:7px 12px;border-radius:99px;background:#2a0a66;color:#fff;border:1px solid var(--silver);max-width:100%}
+section{margin-top:52px;scroll-margin-top:110px}
+section>p{color:var(--soft);margin-bottom:16px}
+article{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:18px;margin-bottom:14px;border:1px solid var(--line);border-radius:18px;background:#ffffff0d}
+.photo{width:150px;aspect-ratio:3/4;border-radius:12px;object-fit:cover;display:grid;place-items:center;background:linear-gradient(135deg,#6f68a0,#eceaf6,#8d86b5);color:#2a0a66;font:italic 800 42px "Exo 2",sans-serif}
+h3{font-size:20px}article small{color:var(--soft);display:block;margin-bottom:8px}
+article.own{opacity:.3;filter:grayscale(1)}
+body.hide article.own{display:none}
+.own h3::after{content:" (team của anh/chị)";font-size:13px;font-weight:400}
+.vote{text-align:center;margin-top:60px}
+#qr{display:inline-block;background:#fff;padding:12px;border-radius:14px;margin:16px}
+#qr:empty{display:none}
+.btn{display:inline-block;padding:12px 26px;border-radius:99px;background:linear-gradient(90deg,#a44bff,#5a22d6);border:1px solid var(--silver);text-decoration:none;font-weight:600}
+@media(max-width:520px){article{grid-template-columns:96px 1fr;gap:12px;padding:12px}.photo{width:96px;font-size:28px}}
+</style></head><body>
+<header><h1>Disco Stars</h1><p>SI Awards 2026: 12 giải thưởng, 12 cá tính</p>
+<p style="color:var(--soft)">Hạn bình chọn: 17:00 ngày 05/01/2027. SI Heads đại diện team bình chọn, không chọn thành viên team mình.</p>
+<p><a href="index.html">Về trang Year End Party</a></p></header>
+<div class="pick">
+<label>Anh/chị thuộc team <select id="team"><option value="">Chọn team</option></select></label>
+<label><input type="checkbox" id="hide"> Ẩn hẳn team mình</label>
+<select id="jump" aria-label="Đến giải"><option value="">Đến giải…</option></select>
+<a href="#vote">Bình chọn</a></div>
+<main><div id="list"></div>
+<section class="vote" id="vote"><h2>Bình chọn</h2><p>Quét mã QR hoặc bấm nút để mở biểu mẫu.</p><div id="qr"></div><br><a class="btn" id="link" target="_blank" rel="noopener">Mở biểu mẫu bình chọn</a></section></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="de-cu.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const demo=!DE_CU.length;
+const data=demo?GIAI.flatMap((g,i)=>[0,1,2].map(k=>({giai:i+1,ten:`Nguyễn Văn Mẫu ${"ABC"[k]}`,team:TEAMS[(i+k*4)%TEAMS.length],anh:"",loi:"Lời đề cử mẫu: kể một tình huống cụ thể cho thấy vì sao đồng nghiệp này xứng đáng với giải."}))):DE_CU;
+TEAMS.forEach(t=>$("team").add(new Option(t,t)));
+GIAI.forEach((g,i)=>$("jump").add(new Option(`${i+1}. ${g[1]}`,"g"+(i+1))));
+$("list").innerHTML=GIAI.map(([en,vi,mo],i)=>`<section id="g${i+1}"><h2>${esc(en)}</h2><h3>${esc(vi)}</h3><p>${esc(mo)}</p>${data.filter(d=>d.giai==i+1).map(d=>{const ph=`<div class="photo">${esc(d.ten.split(" ").slice(-2).map(w=>w[0]).join(""))}</div>`;return `<article data-team="${esc(d.team)}">${d.anh?`<img class="photo" src="${esc(d.anh)}" alt="${esc(d.ten)}" loading="lazy">`:ph}<div><h3>${esc(d.ten)}</h3><small>${esc(d.team)}</small><p>${esc(d.loi)}</p></div></article>`}).join("")||"<p>Chưa có đề cử.</p>"}</section>`).join("");
+$("team").onchange=e=>document.querySelectorAll("article").forEach(a=>a.classList.toggle("own",a.dataset.team===e.target.value));
+$("hide").onchange=e=>document.body.classList.toggle("hide",e.target.checked);
+$("jump").onchange=e=>{if(e.target.value)location.hash=e.target.value;e.target.value=""};
+if(LINK_BINH_CHON){$("link").href=LINK_BINH_CHON;if(window.QRCode)new QRCode($("qr"),{text:LINK_BINH_CHON,width:200,height:200})}
+else $("link").outerHTML="<p>(Mã QR và nút sẽ hiện khi BTC điền link bình chọn.)</p>";
+</script></body></html>
