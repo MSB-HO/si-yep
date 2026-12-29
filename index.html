@@ -4,6 +4,8 @@
 <title>Year End Party Khối SI 2026 | Disco into the Future</title>
 <meta property="og:title" content="Year End Party Khối SI 2026: Disco into the Future">
 <meta property="og:description" content="17:30, thứ Sáu 08/01/2027, Lotte Hotel Hà Nội">
+<meta property="og:type" content="website"><meta property="og:url" content="https://msb-ho.github.io/si-yep/index.html">
+<meta property="og:image" content="https://msb-ho.github.io/si-yep/anh/banner.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Exo+2:ital,wght@1,800;1,900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--silver:#eef0ff;--soft:#cfd0ff;--pink:#e43bd6;--violet:#6b39f0}
@@ -45,6 +47,9 @@ ul{text-align:left;padding-left:20px}
 .aw{font:inherit;color:#fff;cursor:pointer}.aw:hover{transform:translateY(-4px);border-color:#fff}
 .ava{width:110px;height:110px;margin:0 auto 10px;border-radius:50%;padding:4px;background:conic-gradient(var(--pink),#fff,var(--violet),#48d6ff,var(--pink))}
 .ava>*{width:100%;height:100%;border-radius:50%;object-fit:cover;background:#12084f;display:grid;place-items:center;font:italic 900 40px "Exo 2",sans-serif}
+.media{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;margin-top:14px}
+.media .card{padding:16px}.media iframe,.media video,.media img{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px;object-fit:cover;background:#030b4a;margin-bottom:12px}
+.media .wait{padding:40px 16px;border-style:dashed;color:var(--soft)}
 dialog{margin:auto;max-width:min(420px,92vw);color:#fff;text-align:center;background:#160a5e}dialog::backdrop{background:#000b}
 #top{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:9;padding:12px 18px;border-radius:99px;background:linear-gradient(90deg,var(--pink),var(--violet));border:2px solid #fff;font-weight:700}
 footer{text-align:center;padding:40px 16px 100px}
@@ -52,7 +57,7 @@ footer{text-align:center;padding:40px 16px 100px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body>
 <img class="hero" id="dau" src="anh/banner.jpg" alt="Year End Party 2026 Khối SI: Disco into the Future">
-<nav><a href="#moi">Thiệp mời</a><a href="#lich">Chương trình</a><a href="#thi">Văn nghệ</a><a href="#vinhdanh">Vinh danh</a><a href="binhchon.html">Bình chọn</a></nav>
+<nav><a href="#moi">Thiệp mời</a><a href="#lich">Chương trình</a><a href="#thi">Văn nghệ</a><a href="#vinhdanh">Vinh danh</a><a href="binhchon.html">Bình chọn</a><a href="#tulieu">Tư liệu</a></nav>
 
 <section id="moi"><div class="wrap">
 <h2>Trân trọng kính mời</h2>
@@ -108,11 +113,18 @@ footer{text-align:center;padding:40px 16px 100px}
 <p>Bấm vào từng giải để xem ý nghĩa.</p><div class="grid" id="awards"></div>
 <a class="btn main" href="binhchon.html">Xem đề cử và bình chọn</a></div></section>
 
+<section id="tulieu"><div class="wrap"><h2>Tư liệu đêm tiệc</h2>
+<p>Xem lại, tải về và chia sẻ những khoảnh khắc của Year End Party 2026.</p>
+<p class="sub">Clip Year End Party</p><div class="media" id="clip"></div>
+<p class="sub">Ảnh sự kiện</p><div class="media" id="album"></div>
+<button class="btn main" id="share" style="font:inherit;font-weight:700;color:#fff;cursor:pointer">Chia sẻ trang tư liệu</button></div></section>
+
 <footer><p class="sub">Ready to shine?</p><p>The future is digital. The soul is human.<br>MSB Khối SI</p></footer>
 <a id="top" href="#dau">↑ Đầu trang</a>
 <dialog class="card" id="dlg"><div id="info"></div><form method="dialog"><button class="btn">Đóng</button></form></dialog>
 
 <script src="de-cu.js"></script>
+<script src="tu-lieu.js"></script>
 <script>
 /* ===== CHỈ CẦN SỬA PHẦN NÀY (tên 12 giải nằm trong de-cu.js) ===== */
 const LINK_DANG_KY = "";
@@ -147,6 +159,15 @@ const ava=i=>{const w=HIEN_NGUOI_DOAT_GIAI&&NGUOI_DOAT[i];return `<div class="av
 $("awards").innerHTML=GIAI.map((g,i)=>`<button class="card aw" data-i="${i}">${ava(i)}<h3>${g[0]}</h3><p>${g[1]}</p></button>`).join("");
 $("awards").onclick=e=>{const b=e.target.closest("button");if(!b)return;const i=+b.dataset.i,[en,vi,mo]=GIAI[i],w=HIEN_NGUOI_DOAT_GIAI&&NGUOI_DOAT[i];
  $("info").innerHTML=`${ava(i)}<p class="sub" style="margin-top:0">${en}</p><h3>${vi}</h3><p>${mo}</p>${w?`<p><strong>${w[0]}</strong> (${w[1]})</p>`:""}`;$("dlg").showModal()};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const cho=t=>`<div class="card wait">${t} sẽ được cập nhật sau đêm tiệc 08/01/2027.</div>`;
+$("clip").innerHTML=CLIP.map(([ten,link])=>{const yt=link.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/))([\w-]{11})/),mp4=/\.mp4(\?|$)/i.test(link);
+ return `<div class="card">${yt?`<iframe src="https://www.youtube-nocookie.com/embed/${yt[1]}" title="${esc(ten)}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>`:mp4?`<video src="${esc(link)}" controls preload="metadata" playsinline></video>`:""}<h3>${esc(ten)}</h3>${yt||mp4?"":`<a class="btn" href="${esc(link)}" target="_blank" rel="noopener">Xem clip</a>`}</div>`}).join("")||cho("Clip");
+$("album").innerHTML=ALBUM.map(([ten,link,bia])=>`<div class="card">${bia?`<img src="${esc(bia)}" alt="${esc(ten)}" loading="lazy">`:""}<h3>${esc(ten)}</h3><a class="btn" href="${esc(link)}" target="_blank" rel="noopener">Mở album</a></div>`).join("")||cho("Ảnh");
+$("share").onclick=async e=>{const b=e.currentTarget,url=location.href.split("#")[0]+"#tulieu";
+ if(navigator.share&&matchMedia("(pointer:coarse)").matches){navigator.share({title:document.title,url}).catch(()=>{});return}
+ try{await navigator.clipboard.writeText(url);b.textContent="Đã copy link"}catch{prompt("Copy link này để chia sẻ:",url)}
+ setTimeout(()=>b.textContent="Chia sẻ trang tư liệu",2500)};
 const links=[...document.querySelectorAll('nav a[href^="#"]')];
 function spy(){let cur;links.forEach(l=>{if($(l.hash.slice(1)).getBoundingClientRect().top<innerHeight*.4)cur=l});
  links.forEach(l=>l.classList.toggle("on",l===cur));$("top").hidden=scrollY<500}

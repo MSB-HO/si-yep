@@ -1,9 +1,12 @@
 /* ===== BTC CHỈ CẦN SỬA FILE NÀY ===== */
-const LINK_BINH_CHON = ""; // dán link MS Forms BÌNH CHỌN, mã QR tự tạo
-const DE_CU = [
- // {giai:1, ten:"Họ và tên", team:"PMO", anh:"anh/decu/ten-khong-dau.jpg", loi:"Lời đề cử"},
-];
-/* giai = số 1–12; team phải viết đúng như danh sách TEAMS */
+const LINK_BINH_CHON = ""; // dán link MS Forms BÌNH CHỌN, mã QR và nút tự hiện
+
+/* DANH SÁCH ĐỀ CỬ: copy 4 cột từ Excel rồi dán vào giữa hai dấu ` bên dưới (không cần dòng tiêu đề)
+   Cột 1: Giải (số 1–12 hoặc tên giải) | Cột 2: Team | Cột 3: Họ và tên | Cột 4: Lời đề cử
+   Tên team viết như danh sách TEAMS. Dòng nào sai giải hoặc sai team, trang bình chọn sẽ báo ở đầu trang. */
+const DE_CU = String.raw`
+`;
+
 const TEAMS = ["DC","AI Hub","Loyalty","Digi.LenO","UCRB","UCEB","Digital Design","PMO","CM","Agile COE","NC&QTCL","QTTN&TƯQT","Quản trị tri thức (SKP)"];
 const GIAI = [
  ["The Deadline Hero","Siêu nhân deadline","Luôn xuất hiện đúng lúc, biến nhiệm vụ tưởng chừng bất khả thi thành kết quả hoàn thành."],
