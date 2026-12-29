@@ -6,13 +6,13 @@
 <style>
 :root{color-scheme:dark;--silver:#eceaf6;--soft:#c3bbe4;--violet:#a44bff;--line:#b9a6ff55}
 *{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
-body{background:radial-gradient(circle at 50% 0,#5a22d6,#2a0a66 30%,#14042f 75%) fixed #14042f;color:#fff;font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;padding-bottom:40px}
+body{background:radial-gradient(circle at 50% 0,#3b35c9,#0b1f96 30%,#030f55 75%) fixed #030f55;color:#fff;font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;padding-bottom:40px}
 main,header{max-width:900px;margin:auto;padding:0 18px}
 header{text-align:center;padding-top:36px}
 h1,h2{font-family:"Exo 2",sans-serif;font-style:italic;line-height:1.2;background:linear-gradient(#fff 30%,#a9a2c9 55%,#fff 80%);-webkit-background-clip:text;background-clip:text;color:transparent}
 h1{font-size:clamp(44px,12vw,84px)}h2{font-size:clamp(25px,6vw,34px)}
 a{color:#fff}
-.pick{position:sticky;top:0;z-index:5;background:#14042ff5;border-bottom:1px solid var(--line);padding:10px;display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;align-items:center}
+.pick{position:sticky;top:0;z-index:5;background:#020a3df5;border-bottom:1px solid var(--line);padding:10px;display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;align-items:center}
 select{font:inherit;padding:7px 12px;border-radius:99px;background:#2a0a66;color:#fff;border:1px solid var(--silver);max-width:100%}
 section{margin-top:52px;scroll-margin-top:110px}
 section>p{color:var(--soft);margin-bottom:16px}
@@ -37,7 +37,7 @@ body.hide article.own{display:none}
 <select id="jump" aria-label="Đến giải"><option value="">Đến giải…</option></select>
 <a href="#vote">Bình chọn</a></div>
 <main><div id="list"></div>
-<section class="vote" id="vote"><h2>Bình chọn</h2><p>Quét mã QR hoặc bấm nút để mở biểu mẫu.</p><div id="qr"></div><br><a class="btn" id="link" target="_blank" rel="noopener">Mở biểu mẫu bình chọn</a></section></main>
+<section class="vote" id="vote"><h2>Bình chọn</h2><p>Quét mã QR hoặc bấm nút để mở biểu mẫu.</p><div id="qr"></div><br><a class="btn" id="link" target="_blank" rel="noopener">Mở biểu mẫu bình chọn</a></section></main><a id="up" class="btn" href="#" style="position:fixed;right:12px;bottom:12px">↑ Đầu trang</a>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="de-cu.js"></script>
 <script>
