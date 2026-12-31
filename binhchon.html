@@ -25,7 +25,7 @@ section{margin-top:28px;scroll-margin-top:84px;background:#0a1166d9;border:2px s
 ol{list-style:none;padding:0}
 li{border-top:1px solid var(--line)}
 .r{display:grid;grid-template-columns:200px 1fr auto;gap:14px;align-items:center;padding:10px 22px;min-height:48px}
-.r span{color:var(--soft)}.r b{font-size:17px;line-height:1.35}.r i{font-style:normal;color:var(--soft);opacity:.75}
+.r span{color:var(--soft)}.r b{font-size:17px;line-height:1.35}.r small{font-size:14px;font-weight:400;color:var(--soft);white-space:nowrap;margin-left:4px}.r i{font-style:normal;color:var(--soft);opacity:.75}
 summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:none}summary:hover{background:#ffffff12}
 summary::after{content:"Lời đề cử +";font-size:14px;color:var(--soft);white-space:nowrap}
 details[open] summary::after{content:"Thu gọn –"}
@@ -48,7 +48,7 @@ section{scroll-margin-top:122px}.top{padding:16px}
 <select id="team" aria-label="Team của anh/chị"><option value="">Tôi thuộc team…</option></select>
 <a class="btn" id="go" href="#vote">Bình chọn</a></nav>
 <header><h1>Disco Stars</h1><strong>SI Awards 2026: 12 giải thưởng, 12 cá tính</strong>
-<p>Mỗi giải có đề cử từ 13 team. SI Heads đại diện team bình chọn, không chọn thành viên team mình. Hạn bình chọn: 17:00 ngày 05/01/2027.</p>
+<p>Đề cử từ 13 team trong Khối SI. Bấm vào từng người để đọc lời đề cử. SI Heads đại diện team bình chọn, không chọn thành viên team mình. Hạn bình chọn: 17:00 ngày 05/01/2027.</p>
 <p id="cho">Danh sách đề cử sẽ được cập nhật sau 17:00 ngày 30/12/2026.</p>
 <div id="loi" hidden></div></header>
 <main>
@@ -73,14 +73,14 @@ function bang(s){const out=[];let row=[],o="",q=false;
   else if(c!=="\r")o+=c}
  row.push(o.trim());out.push(row);return out.filter(r=>r.some(Boolean))}
 const data=[],sai=[];
-bang(DE_CU).forEach(r=>{const [g,t,ten,loi=""]=r;
+bang(DE_CU).forEach(r=>{const [g,t,ten,user="",loi=""]=r;
  const giai=/^\d+$/.test(g)?+g-1:GIAI.findIndex(x=>key(x[0])===key(g)||key(x[1])===key(g)),team=TEAMS.findIndex(x=>key(x)===key(t||""));
- GIAI[giai]&&team>=0&&ten?data.push({giai,team,ten,loi}):sai.push(r.slice(0,3).join(" | "))});
+ GIAI[giai]&&team>=0&&ten?data.push({giai,team,ten,user,loi}):sai.push(r.slice(0,3).join(" | "))});
 if(sai.length){$("loi").hidden=false;$("loi").textContent=`BTC kiểm tra lại ${sai.length} dòng đề cử chưa khớp giải, team hoặc thiếu tên: ${sai.join("; ")}`}
 $("cho").hidden=data.length>0;$("all").hidden=!data.some(d=>d.loi);
 TEAMS.forEach((t,i)=>$("team").add(new Option(t,i)));
 GIAI.forEach((g,i)=>$("jump").add(new Option(`${i+1}. ${g[0]}`,"g"+(i+1))));
-const dong=(t,d)=>{const r=`<span>${esc(TEAMS[t])}</span>${d?`<b>${esc(d.ten)}</b>`:"<i>Đang cập nhật</i>"}`;
+const dong=(t,d)=>{const r=`<span>${esc(TEAMS[t])}</span>${d?`<b>${esc(d.ten)}${d.user?` <small>${esc(d.user)}</small>`:""}</b>`:`<i>${data.length?"Không có đề cử":"Đang cập nhật"}</i>`}`;
  return `<li data-team="${t}">${d&&d.loi?`<details><summary class="r">${r}</summary><p class="loi">${esc(d.loi)}</p></details>`:`<div class="r">${r}</div>`}</li>`};
 $("list").innerHTML=GIAI.map(([en,vi,mo],i)=>`<section id="g${i+1}"><div class="top"><h2>${i+1}. ${esc(en)}</h2><strong>${esc(vi)}</strong><p>${esc(mo)}</p></div><ol>${TEAMS.map((_,t)=>{const ds=data.filter(d=>d.giai===i&&d.team===t);return ds.length?ds.map(d=>dong(t,d)).join(""):dong(t)}).join("")}</ol></section>`).join("");
 $("team").onchange=e=>document.querySelectorAll("li").forEach(l=>l.classList.toggle("own",l.dataset.team===e.target.value));
